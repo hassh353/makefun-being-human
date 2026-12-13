@@ -3,9 +3,17 @@
 import os
 
 ENTRY = (
-    "Sleep is sold separately, the body aches in places I never used, "
-    "and customer support is just other tired humans. \u2605\u2605\u2606\u2606\u2606"
+    "The brain named itself, the skeleton stays wet, and back pain "
+    "arrives for the crime of sleeping at a slightly wrong angle. "
+    "\u2605\u2605\u2606\u2606\u2606"
 )
+
+# Gate checks from the brief: 1-180 characters, at most 25 words,
+# one sentence closing with a five-star rating.
+assert 1 <= len(ENTRY) <= 180, f"entry is {len(ENTRY)} characters"
+assert len(ENTRY.split()) <= 25, f"entry is {len(ENTRY.split())} words"
+assert "\n" not in ENTRY
+assert ENTRY.endswith("\u2605\u2605\u2606\u2606\u2606")
 
 
 def main() -> None:
